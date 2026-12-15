@@ -9,6 +9,18 @@ GREEMEOW! is being developed as two separate deliverables:
 
 Both products identify their runtime as **Sxk9hu**.
 
+## Run one workflow for both apps
+
+1. Open the repository's **Actions** tab.
+2. Select **GREEMEOW Build All**.
+3. Click **Run workflow**, keep branch `main`, then click the green **Run workflow** button.
+4. Wait until both jobs are green.
+5. Open that run and download both artifacts:
+   - `GREEMEOW-Android-1.0.0` — ZIP containing the APK.
+   - `GREEMEOW-Windows-1.0.0` — ZIP containing the EXE.
+
+The two individual workflows remain available if only one platform needs to be built. They are manual-only as well, so commits do not start three duplicate builds.
+
 ## Version policy
 - Initial public version: `1.0.0`.
 - Bug fixes and small improvements: increment patch version (`1.0.1`, `1.0.2`, ...).
@@ -16,13 +28,6 @@ Both products identify their runtime as **Sxk9hu**.
 - Breaking changes: increment major version (`2.0.0`).
 - A failed build does not count as a release and does not advance the version.
 - Android `versionName`, Windows app metadata, artifact labels and this document must be updated together for a release.
-
-## Build outputs
-Open GitHub Actions:
-- **GREEMEOW Android APK** → artifact `GREEMEOW-Android-1.0.0`
-- **GREEMEOW Windows EXE** → artifact `GREEMEOW-Windows-1.0.0`
-
-Each artifact is a ZIP download from its successful workflow run. Extract it to get the APK or EXE. Do not use artifacts from failed runs.
 
 ## Android status and limitations
 - Minimum Android: 10 (API 29).
