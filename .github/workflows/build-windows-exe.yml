@@ -1,7 +1,5 @@
 name: GREEMEOW Windows EXE
 on:
-  push:
-    branches: [main, master]
   workflow_dispatch:
 permissions:
   contents: read
