@@ -1,6 +1,6 @@
 # GREEMEOW! — Sxk9hu Runtime
 
-**Current product version: 1.0.0**
+**Current product version: 1.0.1**
 
 GREEMEOW! is developed as two deliverables:
 - **Android APK** — Android 10+ terminal interface.
@@ -13,7 +13,7 @@ Both products identify their runtime as **Sxk9hu**.
 1. Open the repository's **Actions** tab.
 2. Select **GREEMEOW Build and Publish Release**.
 3. Click **Run workflow**.
-4. Enter the version matching the app, currently `1.0.0`.
+4. Enter the version matching the app, currently `1.0.1`.
 5. Click **Run workflow** and wait for all three jobs (Android, Windows, Publish) to turn green.
 6. Open the repository's **Releases** page. Download the APK and EXE directly; they are attached as release assets, not hidden only in Actions artifacts.
 
@@ -22,7 +22,7 @@ Release page: https://github.com/KenzRewa/greemeow-/releases
 The workflow builds both platforms first and publishes a release only if both builds and file checks succeed. If a build fails, no new release is published.
 
 ## Version policy
-- Initial version: `1.0.0`.
+- Initial version: `1.0.1`.
 - Bug fixes: patch increment (`1.0.1`, `1.0.2`, ...).
 - New backward-compatible features: minor increment when appropriate (`1.1.0`).
 - Breaking changes: major increment (`2.0.0`).
