@@ -10,16 +10,16 @@ from tkinter import messagebox, simpledialog
 from pathlib import Path
 
 APP_NAME = "GREEMEOW!"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 RUNTIME = "Sxk9hu"
 DATA_DIR = Path(os.getenv("APPDATA", Path.home())) / "GREEMEOW"
 ACCOUNT_FILE = DATA_DIR / "account.dat"
 
-BG = "#07110c"
-PANEL = "#101d15"
-GREEN = "#72f5a2"
-TEXT = "#e8f4eb"
-MUTED = "#93a99a"
+BG = "#0c0c0c"
+PANEL = "#0c0c0c"
+GREEN = "#cccccc"
+TEXT = "#cccccc"
+MUTED = "#aaaaaa"
 
 
 def derive(password: str, salt: bytes) -> bytes:
@@ -49,8 +49,8 @@ def verify(password: str) -> bool:
 class Greemeow(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title(f"{APP_NAME} — {RUNTIME}")
-        self.geometry("980x650")
+        self.title(f"Command Prompt — {RUNTIME}")
+        self.geometry("900x560")
         self.minsize(760, 500)
         self.configure(bg=BG)
         self.username = ""
@@ -58,7 +58,7 @@ class Greemeow(tk.Tk):
         self.show_auth()
 
     def _style(self):
-        self.option_add("*Font", ("Segoe UI", 10))
+        self.option_add("*Font", ("Consolas", 10))
         self.option_add("*Background", BG)
         self.option_add("*Foreground", TEXT)
 
@@ -71,12 +71,12 @@ class Greemeow(tk.Tk):
         first = not ACCOUNT_FILE.exists()
         box = tk.Frame(self, bg=PANEL, padx=34, pady=30)
         box.place(relx=.5, rely=.5, anchor="center", width=430)
-        tk.Label(box, text=APP_NAME, fg=GREEN, bg=PANEL, font=("Segoe UI Semibold", 27)).pack(anchor="w")
+        tk.Label(box, text=APP_NAME, fg=GREEN, bg=PANEL, font=("Consolas", 20)).pack(anchor="w")
         tk.Label(box, text=f"{RUNTIME} runtime  •  Windows desktop  •  v{APP_VERSION}",
                  fg=MUTED, bg=PANEL).pack(anchor="w", pady=(0, 22))
         tk.Label(box, text="Create your local account" if first else "Sign in",
-                 fg=TEXT, bg=PANEL, font=("Segoe UI Semibold", 15)).pack(anchor="w")
-        name = tk.Entry(box, bg="#19291f", fg=TEXT, insertbackground=GREEN, relief="flat")
+                 fg=TEXT, bg=PANEL, font=("Consolas", 11)).pack(anchor="w")
+        name = tk.Entry(box, bg="#0c0c0c", fg=TEXT, insertbackground=GREEN, relief="flat")
         if first:
             tk.Label(box, text="Username", fg=MUTED, bg=PANEL).pack(anchor="w", pady=(14, 4))
             name.pack(fill="x", ipady=9)
@@ -113,7 +113,7 @@ class Greemeow(tk.Tk):
                 status.config(text="Incorrect password.")
 
         tk.Button(box, text="CREATE ACCOUNT" if first else "SIGN IN", command=submit,
-                  bg=GREEN, fg="#06110a", activebackground="#a4ffc2",
+                  bg="#c0c0c0", fg="#000000", activebackground="#ffffff",
                   relief="flat", padx=14, pady=10).pack(fill="x", pady=(8, 0))
         password.bind("<Return>", lambda _e: submit())
 
@@ -121,30 +121,30 @@ class Greemeow(tk.Tk):
         self.clear()
         header = tk.Frame(self, bg=PANEL, padx=18, pady=14)
         header.pack(fill="x")
-        tk.Label(header, text=APP_NAME, bg=PANEL, fg=GREEN,
-                 font=("Segoe UI Semibold", 22)).pack(side="left")
+        tk.Label(header, text="Microsoft Windows [Command Prompt]", bg=PANEL, fg=TEXT,
+                 font=("Consolas", 12)).pack(side="left")
         tk.Label(header, text=f"{RUNTIME}  •  v{APP_VERSION}  •  {self.username}",
                  bg=PANEL, fg=MUTED).pack(side="right")
         bar = tk.Frame(self, bg=BG, padx=14, pady=8)
         bar.pack(fill="x")
-        tk.Label(bar, text="LOCAL WINDOWS SHELL", bg=BG, fg=GREEN).pack(side="left")
+        tk.Label(bar, text=" ", bg=BG, fg=GREEN).pack(side="left")
         tk.Button(bar, text="Sign out", command=self.show_auth, bg=PANEL, fg=TEXT,
                   relief="flat").pack(side="right")
-        self.output = tk.Text(self, bg="#030805", fg=TEXT, insertbackground=GREEN,
-                              font=("Cascadia Mono", 10), relief="flat", padx=14, pady=12,
+        self.output = tk.Text(self, bg="#0c0c0c", fg=TEXT, insertbackground=GREEN,
+                              font=("Consolas", 10), relief="flat", padx=14, pady=12,
                               wrap="word", state="disabled")
         self.output.pack(fill="both", expand=True, padx=14, pady=(0, 10))
         row = tk.Frame(self, bg=BG, padx=14, pady=12)
         row.pack(fill="x")
         tk.Label(row, text="sxk9hu $", fg=GREEN, bg=BG,
                  font=("Cascadia Mono", 10, "bold")).pack(side="left")
-        self.entry = tk.Entry(row, bg=PANEL, fg=TEXT, insertbackground=GREEN,
+        self.entry = tk.Entry(row, bg="#0c0c0c", fg=TEXT, insertbackground=TEXT,
                               relief="flat", font=("Cascadia Mono", 10))
         self.entry.pack(side="left", fill="x", expand=True, padx=8, ipady=9)
-        tk.Button(row, text="RUN", command=self.execute, bg=GREEN, fg="#06110a",
+        tk.Button(row, text="RUN", command=self.execute, bg="#c0c0c0", fg="#000000",
                   relief="flat", padx=18).pack(side="right")
         self.entry.bind("<Return>", lambda _e: self.execute())
-        self.write(f"{APP_NAME} {APP_VERSION}\nSxk9hu runtime on {platform.platform()}\nType help to see commands.\n")
+        self.write(f"Microsoft Windows [Version {platform.version()}]\n(c) Microsoft Corporation. All rights reserved.\n\nGREEMEOW! Sxk9hu runtime\nType help for app commands.\n")
 
     def write(self, value):
         self.output.configure(state="normal")
@@ -157,7 +157,7 @@ class Greemeow(tk.Tk):
         self.entry.delete(0, "end")
         if not command:
             return
-        self.write(f"sxk9hu $ {command}")
+        self.write(f"C:\\Users\\{self.username}> {command}")
         low = command.lower()
         if low in ("clear", "cls"):
             self.output.configure(state="normal"); self.output.delete("1.0", "end"); self.output.configure(state="disabled")
