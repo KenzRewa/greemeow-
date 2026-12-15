@@ -1,0 +1,30 @@
+name: GREEMEOW Windows EXE
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Download source archive (avoids incompatible Git object hash format)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://codeload.github.com/KenzRewa/greemeow-/tar.gz/refs/heads/main" -OutFile source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packager
+        run: python -m pip install --upgrade pip pyinstaller
+      - name: Build Windows executable
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name GREEMEOW desktop/main.py
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: GREEMEOW-Windows-1.0.0
+          path: dist/GREEMEOW.exe
+          if-no-files-found: error
+          retention-days: 14
