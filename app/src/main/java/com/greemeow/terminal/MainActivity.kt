@@ -29,8 +29,8 @@ import java.util.Properties
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 
-private val Night = Color(0xFF08110D)
-private val Neon = Color(0xFF63F59A)
+private val Night = Color(0xFF0C0C0C)
+private val Neon = Color(0xFFCCCCCC)
 private val APP_VERSION = BuildConfig.VERSION_NAME
 private const val RUNTIME_NAME = "Sxk9hu"
 
@@ -89,7 +89,7 @@ private fun GreemeowScreen(prefs: android.content.SharedPreferences) {
 
     fun add(s: String) { log = if (s == "__CLEAR__") "" else log + s + "\n" }
 
-    MaterialTheme(colorScheme = darkColorScheme(background = Night, surface = Color(0xFF13221A), primary = Neon)) {
+    MaterialTheme(colorScheme = darkColorScheme(background = Night, surface = Color(0xFF1F1F1F), primary = Neon)) {
         if (!configured) {
             Column(Modifier.fillMaxSize().background(Night).padding(24.dp), verticalArrangement = Arrangement.Center) {
                 Text("GREEMEOW!", color = Neon, fontSize = 30.sp, fontFamily = FontFamily.Monospace)
@@ -131,8 +131,8 @@ private fun GreemeowScreen(prefs: android.content.SharedPreferences) {
             }
         } else {
             Column(Modifier.fillMaxSize().background(Night).padding(12.dp)) {
-                Text("GREEMEOW!", color = Neon, fontSize = 26.sp, fontFamily = FontFamily.Monospace)
-                Text("Sxk9hu runtime • v$APP_VERSION • Android 10+", color = Color.LightGray, fontSize = 10.sp)
+                Text("GREEMEOW! Command Prompt", color = Color(0xFFCCCCCC), fontSize = 18.sp, fontFamily = FontFamily.Monospace)
+                Text("Sxk9hu • Android shell • v$APP_VERSION", color = Color(0xFFAAAAAA), fontSize = 10.sp)
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     listOf("Terminal", "SSH / CMD", "Linux", "Shizuku", "Account").forEach {
                         FilterChip(selected = page == it, onClick = { page = it }, label = { Text(it, fontSize = 10.sp) })
@@ -141,10 +141,10 @@ private fun GreemeowScreen(prefs: android.content.SharedPreferences) {
                 Spacer(Modifier.height(10.dp))
                 when (page) {
                     "Terminal" -> {
-                        Text(log, color = Color(0xFFE5F5E9), fontFamily = FontFamily.Monospace, fontSize = 12.sp,
-                            modifier = Modifier.weight(1f).fillMaxWidth().background(Color(0xFF101B14)).padding(10.dp).verticalScroll(rememberScrollState()))
+                        Text(log, color = Color(0xFFCCCCCC), fontFamily = FontFamily.Monospace, fontSize = 12.sp,
+                            modifier = Modifier.weight(1f).fillMaxWidth().background(Color(0xFF0C0C0C)).padding(10.dp).verticalScroll(rememberScrollState()))
                         Row {
-                            OutlinedTextField(command, { command = it }, modifier = Modifier.weight(1f), singleLine = true, label = { Text("$ command") })
+                            OutlinedTextField(command, { command = it }, modifier = Modifier.weight(1f), singleLine = true, label = { Text("C:\\>") })
                             Button(onClick = {
                                 val c = command.trim()
                                 if (c.isNotEmpty()) {
@@ -156,7 +156,7 @@ private fun GreemeowScreen(prefs: android.content.SharedPreferences) {
                                         else { sudoPassword = ""; sudoError = ""; sudoDialog = true }
                                     } else scope.launch { add(runShell(c, accountName)) }
                                 }
-                            }) { Text("RUN") }
+                            }) { Text("Enter") }
                         }
                     }
                     "SSH / CMD" -> {
