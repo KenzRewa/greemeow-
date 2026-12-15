@@ -1,0 +1,59 @@
+name: GREEMEOW Build All
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download source archive
+        shell: bash
+        run: |
+          curl -fL "https://codeload.github.com/KenzRewa/greemeow-/tar.gz/refs/heads/main" -o source.tar.gz
+          mkdir source
+          tar -xzf source.tar.gz --strip-components=1 -C source
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compile APK
+        working-directory: source
+        run: gradle --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GREEMEOW-Android-1.0.0
+          path: source/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+  windows:
+    name: Build Windows EXE
+    runs-on: windows-latest
+    steps:
+      - name: Download source archive
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://codeload.github.com/KenzRewa/greemeow-/tar.gz/refs/heads/main" -OutFile source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+      - name: Compile EXE
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name GREEMEOW desktop/main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GREEMEOW-Windows-1.0.0
+          path: dist/GREEMEOW.exe
+          if-no-files-found: error
+          retention-days: 14
