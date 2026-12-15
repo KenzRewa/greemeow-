@@ -31,7 +31,7 @@ import javax.crypto.spec.PBEKeySpec
 
 private val Night = Color(0xFF08110D)
 private val Neon = Color(0xFF63F59A)
-private const val APP_VERSION = "1.0.1"
+private val APP_VERSION = BuildConfig.VERSION_NAME
 private const val RUNTIME_NAME = "Sxk9hu"
 
 class MainActivity : ComponentActivity() {
